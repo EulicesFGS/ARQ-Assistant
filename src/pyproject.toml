@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-architecture-assistant"
+version = "0.1.0"
+description = "Local MCP server for the canonical ai-specs repository assets"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.30.0,<2.0.0",
+    "python-docx>=1.2.0,<2.0.0",
+    "python-pptx>=1.0.0,<2.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcp_architect*"]

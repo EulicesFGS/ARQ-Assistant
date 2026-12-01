@@ -1,0 +1,14 @@
+services:
+  mcp-architect:
+    build:
+      context: ..
+      dockerfile: src/Dockerfile
+    container_name: mcp_architect_sdd
+    ports:
+      - "${MCP_BIND_ADDRESS:-127.0.0.1}:${MCP_HOST_PORT:-8000}:8000"
+    environment:
+      MCP_PORT: "8000"
+      MCP_WORKSPACE_ROOT: /app/workspace
+    volumes:
+      - ../:/app/workspace
+    restart: unless-stopped

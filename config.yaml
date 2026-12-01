@@ -1,0 +1,92 @@
+# Central project context for AI agents and MCP deployment.
+# Detailed standards remain canonical under ai-specs/.
+project:
+  name: Multiagentes
+  description: >-
+    Estándares de agentes de IA compartidos y flujos de trabajo reutilizables, además de un marco MCP desplegable con Docker para Desarrollo Guiado por Especificaciones.
+  language: es
+  repository_root: .
+
+context:
+  source_of_truth: ai-specs
+  specifications:
+    documentation_standards: ai-specs/specs/architecture-solution-document-specification.md
+  agent_definitions: ai-specs/.agents
+  agent_skills: ai-specs/.skills
+  reusable_commands: ai-specs/.commands
+  change_plans: ai-specs/.changes
+  mcp_agent_specification: ai-specs/specs/mcp-architecture-assistant.md
+  agent_entrypoints:
+    - AGENTS.md
+    - CLAUDE.md
+    - codex.md
+    - GEMINI.md
+  rules:
+    - Lee base_standards antes de hacer cambios en el proyecto.
+    - Lee solo las especificaciones adicionales relevantes para la tarea.
+    - Trata las especificaciones de IA como canónicas; no dupliques su contenido aquí.
+    - Mantén los artefactos técnicos en inglés y documentación de arquitectura en español.
+    - Haz pequeños cambios escritos e incrementalmente.
+
+runtime:
+  implementation:
+    language: python
+    minimum_version: "3.11"
+    server_framework: FastMCP
+    source: src/mcp_architect/server.py
+    transport: sse
+    bind_host: 0.0.0.0
+    port: 8000
+    dependency_manifest: src/pyproject.toml
+  workspace:
+    environment_variable: MCP_WORKSPACE_ROOT
+    container_path: /app/workspace
+  tools:
+    - list_ai_specs
+    - read_specification
+    - read_agent_definition
+    - read_reusable_command
+    - read_skill_definition
+    - search_context
+    - save_change_plan
+    - validate_ai_specs
+    - read_local_requirements
+    - save_markdown_file
+    - validate_mermaid_structure
+    - leer_requisitos_locales
+    - guardar_archivo_markdown
+    - verificar_sintaxis_mermaid
+  resources:
+    - ai-specs://catalog
+    - ai-specs://specs/{name}
+  prompts:
+    - plan_change
+    - review_ai_specs
+  limitations:
+    - La búsqueda de contexto es léxica y local; no utiliza embeddings.
+    - La validación de Mermaid realiza comprobaciones estructurales livianas, no una representación completa.
+    - El servidor MCP expone herramientas y no ejecuta por sí mismo un flujo de trabajo de agente LLM.
+
+deployment:
+  target: docker
+  dockerfile: src/Dockerfile
+  compose_file: src/docker-compose.yml
+  compose_build_context: ..
+  compose_service: mcp-architect
+  container_port: 8000
+  host_port_environment_variable: MCP_HOST_PORT
+  host_bind_address_environment_variable: MCP_BIND_ADDRESS
+  default_host_bind_address: 127.0.0.1
+  restart_policy: unless-stopped
+  workspace_mount: ../:/app/workspace
+  commands:
+    build_and_start: docker compose -f src/docker-compose.yml up --build -d
+    stop: docker compose -f src/docker-compose.yml down
+  secrets_policy: No se requiere ninguna clave de API con el andamiaje actual; inyecta secretos futuros a través de variables de entorno y nunca los cometas.
+
+validation:
+  - Confirma que la imagen de Docker se construye y que el contenedor arranca.
+  - Confirma que el cliente MCP puede listar y llamar herramientas, leer recursos y cargar indicaciones a través de SSE.
+  - Confirma que las herramientas del espacio de trabajo no pueden acceder a rutas fuera de MCP_WORKSPACE_ROOT.
+  - Confirma que save_change_plan no puede escribir fuera de ai-specs/changes ni sobrescribir por defecto.
+  - Confirma que la validación de ai-specs reporta enlaces Markdown locales rotos en el contenido canónico.
