@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-specs:schema:command:1.0.0",
+  "title": "Canonical SDD Command",
+  "type": "object",
+  "required": ["name", "stage", "agent", "skill", "owner", "inputs", "outputs", "gate"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^sdd-(constitution|specify|clarify|plan|tasks|implement|validate)$"},
+    "stage": {"type": "string", "enum": ["Constitution", "Specify", "Clarify", "Plan", "Tasks", "Implement", "Validate"]},
+    "agent": {"type": "string", "pattern": "^sdd-[a-z0-9-]+$"},
+    "skill": {"type": "string", "pattern": "^sdd-[a-z0-9-]+$"},
+    "owner": {"type": "string", "minLength": 1},
+    "inputs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "outputs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "gate": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

@@ -1,10 +1,10 @@
-# Archimate Architecture Design Skill - Domain Driven
+# Skill de Diseño de Arquitectura ArchiMate - Basado en Dominios
 
-## Metadata
+## Metadatos
 - **Name:** archimate-architecture-design
 - **Description:** Úsala cuando el usuario solicite diseñar, validar, modificar o documentar diagramas de arquitectura empresarial bajo el estándar ArchiMate (versión 3.2). Garantiza la correcta asignación de componentes a los 10 dominios de la organización y el cumplimiento estricto de las reglas de negocio y de estilo visual PlantUML predefinidas.
 
-## Domain Mapping & Business Rules
+## Mapeo de dominios y reglas de negocio
 
 Al diseñar o validar cualquier arquitectura, los elementos de la capa de Negocio y Aplicación deben clasificarse y agruparse estrictamente en uno de los siguientes **10 Dominios**. Cada dominio tiene reglas de negocio específicas que debes validar:
 
@@ -50,7 +50,7 @@ Al diseñar o validar cualquier arquitectura, los elementos de la capa de Negoci
 
 ---
 
-## Archimate Syntax & Style Rules
+## Reglas de sintaxis y estilo de ArchiMate
 
 Para mantener la consistencia institucional de los diagramas, debes aplicar obligatoriamente los siguientes parámetros de PlantUML:
 
@@ -69,7 +69,7 @@ Para mantener la consistencia institucional de los diagramas, debes aplicar obli
 
 ---
 
-## Execution Workflow
+## Flujo de ejecución
 
 1. **Clasificación de Requerimientos:** Identifica qué dominios de los 10 definidos están involucrados en la arquitectura solicitada.
 2. **Estructuración de Agrupadores:** Define los bloques `Grouping` para cada dominio mapeado aplicando la nomenclatura y el color de capa correcto (ej. `#Application`).
@@ -78,7 +78,7 @@ Para mantener la consistencia institucional de los diagramas, debes aplicar obli
 
 ---
 
-## Output Template (PlantUML)
+## Plantilla de salida (PlantUML)
 
 ```plantuml
 @startuml
@@ -168,7 +168,7 @@ fun_segmentacion .right.> data_warehouse : "Enriquece"
 @enduml
 ```
 
-## Anti-Patterns to Avoid
+## Antipatrones que se deben evitar
 * **No omitir el estilo corporativo:** No generes código PlantUML sin las directivas `skinparam` de distanciamiento (`ranksep 20`, `nodesep 15`) ni el tema `plain`.
 * **No saltar el Dominio de Integración (2):** No conectes elementos del Dominio 1 o Dominio 8 directamente con los Dominios 3, 4, 5 o 7. El paso por el Dominio 2 es obligatorio.
 * **No mezclar colores de capa erróneos:** Si el `Grouping` contiene elementos `Application_`, el tag de color del agrupador debe ser `#Application`. Si contiene elementos de negocio, debe ser `#Business`.

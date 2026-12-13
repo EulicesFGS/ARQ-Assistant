@@ -1,0 +1,22 @@
+name: SDD validation
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  validate-canonical-sdd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate SDD structure and traceability
+        run: python scripts/sdd.py validate --structural-only
+      - name: Check generated adapters
+        run: python scripts/sdd.py sync-adapters --check
+      - name: Test SDD tooling
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s src/tests/mcp_architect -p test_sdd_tooling.py

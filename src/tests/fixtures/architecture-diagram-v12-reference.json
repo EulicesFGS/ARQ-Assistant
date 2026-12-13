@@ -1,0 +1,40 @@
+{
+  "nodes": [
+    {"id": "on-premises", "bounds": [22, 110, 293, 446], "kind": "container"},
+    {"id": "azure", "bounds": [331, 110, 929, 446], "kind": "container"},
+    {"id": "aks", "bounds": [559, 145, 365, 398], "kind": "container"},
+    {"id": "foundry", "bounds": [941, 145, 306, 398], "kind": "container"},
+    {"id": "workflow", "bounds": [38, 158, 258, 72]},
+    {"id": "osb", "bounds": [38, 277, 258, 73]},
+    {"id": "weblogic", "bounds": [38, 394, 247, 73]},
+    {"id": "apim", "bounds": [373, 345, 138, 107]},
+    {"id": "contract-api", "bounds": [569, 343, 118, 109]},
+    {"id": "direct-route", "bounds": [718, 237, 190, 69]},
+    {"id": "maf", "bounds": [718, 454, 192, 72]},
+    {"id": "agent-1", "bounds": [969, 236, 118, 71]},
+    {"id": "agent-2", "bounds": [968, 343, 118, 74]},
+    {"id": "agent-3", "bounds": [968, 447, 118, 75]},
+    {"id": "llm", "bounds": [1134, 236, 98, 286]},
+    {"id": "observability", "bounds": [21, 572, 1238, 58]},
+    {"id": "responsibility-onprem", "bounds": [22, 674, 208, 137]},
+    {"id": "responsibility-apim", "bounds": [238, 674, 201, 135]},
+    {"id": "responsibility-contract", "bounds": [448, 674, 196, 135]},
+    {"id": "responsibility-maf", "bounds": [652, 674, 204, 135]},
+    {"id": "responsibility-agents", "bounds": [865, 674, 194, 138]},
+    {"id": "responsibility-transversal", "bounds": [1067, 674, 192, 135]}
+  ],
+  "edges": [
+    {"source": "workflow", "target": "osb", "arrow": "closed"},
+    {"source": "osb", "target": "weblogic", "arrow": "closed"},
+    {"source": "weblogic", "target": "apim", "arrow": "closed"},
+    {"source": "apim", "target": "contract-api", "arrow": "closed"},
+    {"source": "contract-api", "target": "direct-route", "arrow": "closed"},
+    {"source": "contract-api", "target": "maf", "arrow": "closed"},
+    {"source": "direct-route", "target": "agent-1", "arrow": "closed"},
+    {"source": "agent-1", "target": "llm", "arrow": "closed"},
+    {"source": "maf", "target": "agent-2", "arrow": "closed"},
+    {"source": "agent-2", "target": "llm", "arrow": "closed"},
+    {"source": "maf", "target": "agent-3", "arrow": "closed"},
+    {"source": "agent-3", "target": "llm", "arrow": "closed"}
+  ]
+}

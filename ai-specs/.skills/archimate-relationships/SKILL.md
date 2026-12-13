@@ -1,12 +1,12 @@
 ---
 name: archimate-relationships
-description: Select and label ArchiMate 3.1 relationships and junctions using the shared project catalog.
+description: Selecciona y etiqueta relaciones y uniones ArchiMate 3.1 mediante el catálogo compartido del proyecto.
 ---
 
-# ArchiMate Relationship Modeling
+# Modelado de relaciones ArchiMate
 
-Choose a relationship for the meaning stated by the user or supported by evidence. The reference cards group relationships as structural, dependency, dynamic, other, and relationship connectors. Their concise meanings are summarized in `references/relationship-catalog.md`.
+Elige una relación que exprese el significado indicado por el usuario o respaldado por la evidencia. Las fichas de referencia agrupan las relaciones en estructurales, de dependencia, dinámicas, otras y conectores de relaciones. Sus significados concisos se resumen en `references/relationship-catalog.md`.
 
-For every connection, capture source element, relationship type, target element, direction, and a short rationale. Preserve direction where the notation indicates one. Use a junction only to join relationships of the same type; label AND or OR semantics when the model specifies that distinction.
+Para cada conexión, registra el elemento de origen, el tipo de relación, el elemento de destino, la dirección y una breve justificación. Conserva la dirección cuando la notación la indique. Usa una unión únicamente para conectar relaciones del mismo tipo; especifica la semántica AND u OR cuando el modelo distinga entre ellas.
 
-Do not use Association as a shortcut when a more specific relationship is supported. Do not infer causality, timing, responsibility, or data transfer from visual proximity. The reference cards do not provide the complete endpoint-compatibility matrix; mark uncertain endpoint legality and request the complete specification or a validating tool when formal conformance matters.
+No uses Association como atajo cuando la evidencia respalde una relación más específica. No infieras causalidad, temporalidad, responsabilidad ni transferencia de datos por proximidad visual. Las fichas de referencia no incluyen la matriz completa de compatibilidad entre extremos; señala como incierta la validez de un extremo y solicita la especificación completa o una herramienta de validación cuando se requiera conformidad formal.

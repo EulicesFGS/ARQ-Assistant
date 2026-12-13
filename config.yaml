@@ -10,7 +10,7 @@ project:
 context:
   source_of_truth: ai-specs
   specifications:
-    documentation_standards: ai-specs/specs/architecture-solution-document-specification.md
+    documentation_standards: ai-specs/.commands/standard-doc-ARQ.md
   agent_definitions: ai-specs/.agents
   agent_skills: ai-specs/.skills
   reusable_commands: ai-specs/.commands

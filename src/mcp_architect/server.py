@@ -9,6 +9,14 @@ import re
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.utilities.types import Image
 
+from architecture_diagram_modernizer.service import (
+    load_diagram,
+    modernize,
+    report_markdown,
+    save_results,
+)
+from architecture_diagram_modernizer.coverage import evaluate
+
 from .services.change_plans import save_change_plan as persist_change_plan
 from .services.context_search import search_context as search_spec_context
 from .services.document_generator import (
@@ -20,7 +28,7 @@ from .services.document_generator import (
 )
 from .services.spec_catalog import list_catalog, read_catalog_item
 from .services.validation import validate_ai_specs as run_ai_specs_validation
-from .services.workspace import read_workspace_text, save_workspace_markdown
+from .services.workspace import read_workspace_text, resolve_workspace_path, save_workspace_markdown
 
 
 mcp = FastMCP(
@@ -28,6 +36,39 @@ mcp = FastMCP(
     host="0.0.0.0",
     port=int(os.environ.get("MCP_PORT", "8000")),
 )
+
+
+@mcp.tool(name="modernize_architecture_diagram")
+def modernize_architecture_diagram(
+    input_path: str,
+    output_path: str,
+    view_id: str | None = None,
+    geometry_only: bool = False,
+    language: str = "spa",
+    layout: str = "preserve",
+    reference_path: str | None = None,
+    report_md_path: str | None = None,
+    report_html_path: str | None = None,
+    recognize_semantics: bool = False,
+) -> str:
+    """Convert a workspace diagram to draw.io, optionally proposing label-based semantics."""
+    source = resolve_workspace_path(input_path)
+    output = resolve_workspace_path(output_path)
+    report_md = resolve_workspace_path(report_md_path) if report_md_path else None
+    report_html = resolve_workspace_path(report_html_path) if report_html_path else None
+    diagram = modernize(
+        load_diagram(source, view_id=view_id, ocr=not geometry_only, language=language),
+        layout=layout,
+        recognize_semantics=recognize_semantics,
+    )
+    coverage = None
+    if reference_path:
+        reference = resolve_workspace_path(reference_path)
+        if reference.stat().st_size > 20_000_000:
+            raise ValueError("Reference exceeds the 20 MB limit.")
+        coverage = evaluate(diagram, reference.read_text(encoding="utf-8-sig"))
+    save_results(diagram, output, report_md=report_md, report_html_path=report_html, coverage=coverage)
+    return f"Saved: {output}\n\n{report_markdown(diagram, coverage)}"
 
 
 @mcp.tool(name="read_local_requirements")

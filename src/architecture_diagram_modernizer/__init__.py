@@ -1,0 +1,1 @@
+"""Editable architecture diagram reconstruction."""

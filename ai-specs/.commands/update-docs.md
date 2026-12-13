@@ -1,1 +1,0 @@
-Utiliza `ai-specs/.commands/standard-doc-ARQ.md` para actualizar cualquier documentación necesaria en función de los cambios realizados.

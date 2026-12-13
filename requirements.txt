@@ -1,0 +1,8 @@
+opencv-python
+numpy
+pytesseract
+matplotlib
+networkx
+scipy
+lxml
+pytest

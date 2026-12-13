@@ -1,0 +1,78 @@
+{
+  "$schema": "../schemas/workflow.schema.json",
+  "workflowId": "sdd-lifecycle",
+  "version": "1.0.0",
+  "initialState": "Constitution",
+  "terminalStates": ["Validated", "Blocked"],
+  "stages": [
+    {
+      "id": "Constitution",
+      "owner": "Architecture and governance",
+      "inputs": ["Corporate policy release", "Project context", "Existing architecture decisions"],
+      "outputs": ["Approved project constitution", "Policy inheritance record"],
+      "controls": ["Corporate controls are immutable by project overlays", "Record policy sources and versions"],
+      "acceptance": ["Principles and constraints have owners", "Human approver recorded", "No unresolved policy conflict"]
+    },
+    {
+      "id": "Specify",
+      "owner": "Requirements analyst and business owner",
+      "inputs": ["Approved constitution", "Business evidence", "User problem"],
+      "outputs": ["Feature specification", "REQ-* identifiers", "Acceptance criteria"],
+      "controls": ["Separate facts, assumptions, and proposals", "Every requirement has an origin"],
+      "acceptance": ["Requirements are testable", "Scope and exclusions are explicit", "Business owner accepts the specification"]
+    },
+    {
+      "id": "Clarify",
+      "owner": "Requirements analyst and requirement owners",
+      "inputs": ["Draft specification", "Open questions", "Risk/ambiguity list"],
+      "outputs": ["Resolved clarifications", "Updated specification", "Decision log"],
+      "controls": ["Do not invent answers", "Every material ambiguity has an owner and disposition"],
+      "acceptance": ["No blocking ambiguity remains", "Each answer is attributed and recorded", "Non-blocking unknowns have owner and due date"]
+    },
+    {
+      "id": "Plan",
+      "owner": "Solution architect",
+      "inputs": ["Approved specification", "Constitution", "Clarification log", "Repository diagnosis"],
+      "outputs": ["Technical plan", "Architecture decisions", "Risk and verification strategy"],
+      "controls": ["Use repository evidence", "Resolve conflicts with policy before proposing implementation", "Identify security/privacy impact"],
+      "acceptance": ["Every planned component traces to a requirement", "Alternatives and impacts are documented", "Human plan approval is recorded"]
+    },
+    {
+      "id": "Tasks",
+      "owner": "Technical planner",
+      "inputs": ["Approved plan", "Requirement traceability", "Test strategy"],
+      "outputs": ["Dependency-ordered TASK-* list", "TEST-* acceptance mapping"],
+      "controls": ["No task without requirement or enabling rationale", "Dependency graph is acyclic"],
+      "acceptance": ["Tasks are bounded and verifiable", "Every requirement maps to task/test or approved exception", "Prerequisites are explicit"]
+    },
+    {
+      "id": "Implement",
+      "owner": "Implementation engineer",
+      "inputs": ["Approved plan", "Approved tasks", "Repository state", "Applicable skills"],
+      "outputs": ["Code/configuration changes", "Updated traceability", "Test evidence"],
+      "controls": ["Do not implement unapproved scope", "Preserve unrelated work", "Never store secrets", "Surface errors"],
+      "acceptance": ["Each change references a task", "Focused checks pass or are explicitly blocked", "Reviewable diff has no unrelated edits"]
+    },
+    {
+      "id": "Validate",
+      "owner": "QA and independent validator",
+      "inputs": ["Specification", "Approved plan/tasks", "Implementation diff", "Test output"],
+      "outputs": ["Validation report", "Requirement coverage", "Pass/fail/block decision"],
+      "controls": ["Do not self-approve policy/plan gates", "Do not claim checks that were not run", "Report tool limitations"],
+      "acceptance": ["Schemas, links, IDs, transitions, adapters, and policy checks pass", "Tests support every accepted requirement", "Outstanding risks and blockers are explicit"]
+    }
+  ],
+  "transitions": [
+    {"from": "Constitution", "to": "Specify", "gate": "Constitution approved and policy inheritance pinned"},
+    {"from": "Specify", "to": "Clarify", "gate": "Draft specification and requirement IDs exist"},
+    {"from": "Clarify", "to": "Plan", "gate": "No blocking ambiguity; decisions recorded"},
+    {"from": "Plan", "to": "Tasks", "gate": "Architecture plan approved by accountable reviewer"},
+    {"from": "Tasks", "to": "Implement", "gate": "Tasks, dependencies, and test mapping approved"},
+    {"from": "Implement", "to": "Validate", "gate": "Implementation evidence and focused test results available"},
+    {"from": "Validate", "to": "Validated", "gate": "All required controls pass and coverage is complete"},
+    {"from": "Validate", "to": "Specify", "gate": "Requirement ambiguity or missing acceptance criteria found"},
+    {"from": "Validate", "to": "Plan", "gate": "Architecture mismatch or risk requires redesign"},
+    {"from": "Validate", "to": "Tasks", "gate": "Work breakdown or dependency gap found"},
+    {"from": "Validate", "to": "Implement", "gate": "Implementation or test gap found; approved plan remains valid"}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-specs:schema:migration-manifest:1.0.0",
+  "title": "Approved Non-Destructive Migration Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "migrationId", "status", "approvedBy", "approvedAt", "items"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "migrationId": {"type": "string", "pattern": "^MIG-[A-Z0-9-]+$"},
+    "status": {"const": "approved"},
+    "approvedBy": {"type": "string", "minLength": 1},
+    "approvedAt": {"type": "string", "minLength": 1},
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "action", "sha256"],
+        "properties": {
+          "source": {"type": "string", "minLength": 1},
+          "target": {"type": "string", "pattern": "^ai-specs/(\\.agents|\\.commands|\\.skills|specs)/[A-Za-z0-9_./-]+$"},
+          "action": {"const": "copy"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

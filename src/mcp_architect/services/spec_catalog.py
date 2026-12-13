@@ -9,7 +9,7 @@ from .workspace import read_workspace_text, resolve_workspace_path
 
 
 SPECIFICATIONS: dict[str, str] = {
-    "architecture-solution-document-specification": "ai-specs/specs/architecture-solution-document-specification.md",
+    "architecture-solution-document-specification": "ai-specs/.commands/standard-doc-ARQ.md",
     "mcp-architecture-assistant": "ai-specs/specs/mcp-architecture-assistant.md",
 }
 

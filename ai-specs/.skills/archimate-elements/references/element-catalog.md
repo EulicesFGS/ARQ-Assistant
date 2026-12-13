@@ -1,89 +1,89 @@
-# ArchiMate 3.1 element catalog
+# Catálogo de elementos ArchiMate 3.1
 
-This concise catalog summarizes the element types present in the project reference cards. Use the exact type name in models. It is a working aid, not the complete ArchiMate metamodel.
+Este catálogo conciso resume los tipos de elementos incluidos en las fichas de referencia del proyecto. Usa en los modelos el nombre exacto de cada tipo. Es una ayuda de trabajo, no el metamodelo completo de ArchiMate.
 
-## Motivation
+## Motivación
 
-- **Stakeholder**: person, team, or organization with interests in the architecture.
-- **Driver**: external or internal condition motivating change.
-- **Assessment**: evaluation of a driver or condition.
-- **Goal**: intended end state.
-- **Outcome**: end result produced by capabilities or solutions.
-- **Principle**: enduring rule guiding design and decisions.
-- **Requirement**: need that must be fulfilled.
-- **Constraint**: restriction on design or implementation.
-- **Meaning**: interpretation associated with a concept or representation.
-- **Value**: worth, benefit, or utility delivered to a stakeholder.
+- **Stakeholder**: persona, equipo u organización con intereses en la arquitectura.
+- **Driver**: condición externa o interna que motiva un cambio.
+- **Assessment**: evaluación de un factor impulsor o una condición.
+- **Goal**: estado final que se pretende alcanzar.
+- **Outcome**: resultado final producido por capacidades o soluciones.
+- **Principle**: regla duradera que orienta el diseño y las decisiones.
+- **Requirement**: necesidad que debe satisfacerse.
+- **Constraint**: restricción del diseño o de la implementación.
+- **Meaning**: interpretación asociada a un concepto o representación.
+- **Value**: valor, beneficio o utilidad que se entrega a una parte interesada.
 
-## Strategy
+## Estrategia
 
-- **Resource**: asset owned or controlled by an organization.
-- **Capability**: ability to achieve an outcome.
-- **Value stream**: sequence of value-creating activities for a stakeholder.
-- **Course of action**: approach or plan for configuring capabilities and resources.
+- **Resource**: activo que posee o controla una organización.
+- **Capability**: capacidad para alcanzar un resultado.
+- **Value stream**: secuencia de actividades que crea valor para una parte interesada.
+- **Course of action**: enfoque o plan para configurar capacidades y recursos.
 
-## Business
+## Negocio
 
-- **Business actor**: organizational entity that performs behavior.
-- **Business role**: responsibility for behavior, independent of a specific actor.
-- **Business collaboration**: collective behavior by multiple roles.
-- **Business interface**: access point to business services or behavior.
-- **Business process**: sequence of business behaviors producing a result.
-- **Business function**: grouped business behavior based on criteria such as resources or skills.
-- **Business interaction**: collective business behavior performed by collaboration.
-- **Business event**: business state change that triggers or results from behavior.
-- **Business service**: explicitly exposed business behavior.
-- **Business object**: passive concept relevant to business behavior.
-- **Contract**: formal or informal specification of an agreement.
-- **Representation**: perceptible form of business information.
-- **Product**: coherent collection of services and/or passive structure offered to customers.
+- **Business actor**: entidad organizacional que realiza un comportamiento.
+- **Business role**: responsabilidad sobre un comportamiento, independiente de un actor específico.
+- **Business collaboration**: comportamiento colectivo de varios roles.
+- **Business interface**: punto de acceso a servicios o comportamientos del negocio.
+- **Business process**: secuencia de comportamientos del negocio que produce un resultado.
+- **Business function**: comportamiento del negocio agrupado según criterios como recursos o habilidades.
+- **Business interaction**: comportamiento colectivo del negocio realizado mediante una colaboración.
+- **Business event**: cambio de estado del negocio que desencadena o resulta de un comportamiento.
+- **Business service**: comportamiento del negocio expuesto explícitamente.
+- **Business object**: concepto pasivo pertinente para el comportamiento del negocio.
+- **Contract**: especificación formal o informal de un acuerdo.
+- **Representation**: forma perceptible de la información del negocio.
+- **Product**: conjunto coherente de servicios o estructuras pasivas ofrecido a los clientes.
 
-## Application
+## Aplicación
 
-- **Application component**: modular, deployable, and replaceable software structure.
-- **Application collaboration**: collective application behavior by components.
-- **Application interface**: access point to application services or behavior.
-- **Application function**: automated behavior grouped by selected criteria.
-- **Application interaction**: collective application behavior performed by collaboration.
-- **Application process**: sequence of application behavior producing a result.
-- **Application event**: application state change.
-- **Application service**: explicitly exposed automated behavior.
-- **Data object**: data structured for automated processing.
+- **Application component**: estructura de software modular, desplegable y reemplazable.
+- **Application collaboration**: comportamiento colectivo de aplicación realizado por componentes.
+- **Application interface**: punto de acceso a servicios o comportamientos de una aplicación.
+- **Application function**: comportamiento automatizado agrupado según criterios seleccionados.
+- **Application interaction**: comportamiento colectivo de aplicación realizado mediante una colaboración.
+- **Application process**: secuencia de comportamientos de aplicación que produce un resultado.
+- **Application event**: cambio de estado de una aplicación.
+- **Application service**: comportamiento automatizado expuesto explícitamente.
+- **Data object**: datos estructurados para su procesamiento automatizado.
 
-## Technology
+## Tecnología
 
-- **Node**: computational or physical resource hosting artifacts or system software.
-- **Device**: physical IT resource that can perform technology behavior.
-- **System software**: software environment providing services to applications or other software.
-- **Technology collaboration**: collective technology behavior by nodes or other active structures.
-- **Technology interface**: access point to technology services or behavior.
-- **Path**: link between two or more nodes through which data or material can be exchanged.
-- **Communication network**: infrastructure enabling communication between nodes.
-- **Technology function**: technology behavior grouped by selected criteria.
-- **Technology process**: sequence of technology behavior producing a result.
-- **Technology interaction**: collective technology behavior performed by collaboration.
-- **Technology event**: technology state change.
-- **Technology service**: explicitly exposed technology behavior.
-- **Artifact**: physical piece of data used or produced in software development or deployment.
+- **Node**: recurso computacional o físico que aloja artefactos o software de sistema.
+- **Device**: recurso físico de TI que puede realizar comportamientos tecnológicos.
+- **System software**: entorno de software que proporciona servicios a aplicaciones u otro software.
+- **Technology collaboration**: comportamiento tecnológico colectivo de nodos u otras estructuras activas.
+- **Technology interface**: punto de acceso a servicios o comportamientos tecnológicos.
+- **Path**: enlace entre dos o más nodos por el que se pueden intercambiar datos o materiales.
+- **Communication network**: infraestructura que permite la comunicación entre nodos.
+- **Technology function**: comportamiento tecnológico agrupado según criterios seleccionados.
+- **Technology process**: secuencia de comportamientos tecnológicos que produce un resultado.
+- **Technology interaction**: comportamiento tecnológico colectivo realizado mediante una colaboración.
+- **Technology event**: cambio de estado tecnológico.
+- **Technology service**: comportamiento tecnológico expuesto explícitamente.
+- **Artifact**: elemento físico de datos utilizado o producido durante el desarrollo o despliegue de software.
 
-## Physical
+## Elementos físicos
 
-- **Equipment**: one or more physical machines, tools, or instruments.
-- **Facility**: physical structure or environment.
-- **Distribution network**: physical network used to transport material or energy.
-- **Material**: tangible physical matter or energy.
+- **Equipment**: una o varias máquinas, herramientas o instrumentos físicos.
+- **Facility**: estructura o entorno físico.
+- **Distribution network**: red física utilizada para transportar materiales o energía.
+- **Material**: materia física tangible o energía.
 
-## Implementation and Migration
+## Implementación y migración
 
-- **Work package**: identified series of actions intended to achieve a result.
-- **Deliverable**: precisely defined result of a work package.
-- **Implementation event**: state change related to implementation or migration.
-- **Plateau**: relatively stable architecture state during transformation.
-- **Gap**: difference between two plateaus.
+- **Work package**: conjunto identificado de acciones destinadas a alcanzar un resultado.
+- **Deliverable**: resultado de un paquete de trabajo definido con precisión.
+- **Implementation event**: cambio de estado relacionado con la implementación o migración.
+- **Plateau**: estado relativamente estable de la arquitectura durante una transformación.
+- **Gap**: diferencia entre dos estados de arquitectura.
 
-## Composite
+## Elementos compuestos
 
-- **Grouping**: groups concepts for analysis or presentation without adding behavior.
-- **Location**: conceptual or physical place where active structure elements may be located.
+- **Grouping**: agrupa conceptos para analizarlos o presentarlos sin añadir comportamiento.
+- **Location**: lugar conceptual o físico donde pueden ubicarse elementos de estructura activa.
 
-The reference cards do not establish every semantic rule, relationship endpoint, or conformance constraint. When formal validity matters, consult the full ArchiMate specification or a validator.
+Las fichas de referencia no establecen todas las reglas semánticas, los extremos de las relaciones ni las restricciones de conformidad. Cuando se requiera validez formal, consulta la especificación completa de ArchiMate o una herramienta de validación.

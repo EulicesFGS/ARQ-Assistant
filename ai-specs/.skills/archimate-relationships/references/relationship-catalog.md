@@ -1,32 +1,32 @@
-# ArchiMate 3.1 relationship catalog
+# Catálogo de relaciones ArchiMate 3.1
 
-This summary follows the categories in the project reference cards. Use the most specific relationship supported by evidence; it is not a full endpoint-compatibility matrix.
+Este resumen sigue las categorías de las fichas de referencia del proyecto. Usa la relación más específica respaldada por la evidencia; este documento no contiene la matriz completa de compatibilidad entre extremos.
 
-## Structural relationships
+## Relaciones estructurales
 
-- **Composition**: strong whole-part relationship; the part belongs to the composite.
-- **Aggregation**: whole-part grouping where the part can exist independently of the whole.
-- **Assignment**: links an active structure element to behavior it performs, or a role to an actor.
-- **Realization**: indicates that a more concrete element implements or realizes a more abstract one.
+- **Composition**: relación fuerte entre un todo y sus partes; la parte pertenece al elemento compuesto.
+- **Aggregation**: agrupación entre un todo y sus partes, donde la parte puede existir independientemente del todo.
+- **Assignment**: vincula un elemento de estructura activa con el comportamiento que realiza, o un rol con un actor.
+- **Realization**: indica que un elemento más concreto implementa o realiza uno más abstracto.
 
-## Dependency relationships
+## Relaciones de dependencia
 
-- **Serving**: a source element provides functionality to another element; preserve the direction shown by the notation.
-- **Access**: behavior reads, writes, or otherwise uses a passive structure element.
-- **Influence**: one motivational element affects another; label the effect when known.
-- **Association**: generic relationship when no more specific relationship is supported.
+- **Serving**: un elemento de origen proporciona funcionalidad a otro; conserva la dirección indicada por la notación.
+- **Access**: un comportamiento lee, escribe o utiliza de otro modo un elemento de estructura pasiva.
+- **Influence**: un elemento motivacional afecta a otro; etiqueta el efecto cuando se conozca.
+- **Association**: relación genérica cuando no hay evidencia que respalde otra más específica.
 
-## Dynamic relationships
+## Relaciones dinámicas
 
-- **Triggering**: temporal or causal ordering between behavior elements or events.
-- **Flow**: transfer of information, value, or another specified item between behaviors.
+- **Triggering**: orden temporal o causal entre elementos de comportamiento o eventos.
+- **Flow**: transferencia de información, valor u otro elemento especificado entre comportamientos.
 
-## Other relationship
+## Otras relaciones
 
-- **Specialization**: one element is a more specific kind of another.
+- **Specialization**: un elemento es un tipo más específico de otro.
 
-## Relationship connector
+## Conector de relaciones
 
-- **Junction**: connects relationship paths, commonly to express AND/OR routing. Use only when the connected relationships have the same type and the model defines the junction semantics.
+- **Junction**: conecta rutas de relaciones, normalmente para expresar una ramificación AND/OR. Úsala solo si las relaciones conectadas son del mismo tipo y el modelo define la semántica de la unión.
 
-Do not infer causality, data transfer, timing, or responsibility from visual proximity. The reference cards do not provide the full permitted source/target matrix; flag endpoint legality as uncertain when it cannot be established from the available specification.
+No infieras causalidad, transferencia de datos, temporalidad ni responsabilidad por proximidad visual. Las fichas de referencia no incluyen la matriz completa de orígenes y destinos permitidos; señala como incierta la validez de los extremos cuando no pueda determinarse a partir de la especificación disponible.

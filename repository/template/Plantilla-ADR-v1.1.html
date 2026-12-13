@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plantilla oficial de registro de decisiones arquitectónicas, versión 1.0.">
+<title>Plantilla ADR · Versión 1.0</title>
+<style>
+:root{--navy:#103b65;--blue:#17679e;--cyan:#257ba7;--ink:#233e55;--muted:#56738b;--line:#d3e3f0;--pale:#eef6fc;--paper:#fff;--base:11pt;--h1:calc(var(--base) + 4pt);--h2:calc(var(--base) + 3pt);--h3:calc(var(--base) + 1pt)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#eaf1f8;color:var(--ink);font-family:Segoe UI,Arial,sans-serif;font-size:var(--base);line-height:1.7}a{color:#17679e;text-underline-offset:3px}a:focus-visible,summary:focus-visible,.table-wrap:focus-visible{outline:3px solid #278ac0;outline-offset:4px}.hero{background:linear-gradient(120deg,#102f50,#155681 65%,#217aa5);color:#fff;border-bottom:5px solid #8bc4e5}.hero-inner{max-width:1120px;margin:auto;padding:42px 32px 34px}.eyebrow{font-size:9pt;letter-spacing:2px;text-transform:uppercase;color:#c4e3f5;font-weight:700}.brand{font-size:26pt;line-height:1.2;font-weight:700;margin:10px 0}.subtitle{color:#d9ebf8;margin:0}.hero blockquote{border:0;padding:0;background:none;color:#d9ebf8;margin:16px 0 0}.hero blockquote p{margin:0}.layout{max-width:1120px;padding:28px 32px 48px;margin:auto}.toc{background:#f5faff;border:1px solid #c7ddeb;border-radius:12px;margin-bottom:24px;padding:16px 22px}.toc summary{color:var(--navy);font-weight:700;cursor:pointer}.toc nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 24px;margin-top:14px}.toc a{font-size:10pt;text-decoration:none;padding:4px 0}.toc a:hover{text-decoration:underline}.card{background:var(--paper);border:1px solid var(--line);border-top:4px solid #2d79a9;border-radius:12px;padding:26px 30px;margin-bottom:24px;box-shadow:0 5px 18px #123e6410;overflow-wrap:anywhere}h1,h2,h3{line-height:1.35;break-after:avoid}h1{font-size:var(--h1);color:var(--navy);margin:0 0 20px;padding:0 0 14px;border-bottom:2px solid #dbeaf5;font-weight:750}h2{font-size:var(--h2);color:var(--blue);margin:26px 0 14px;padding:9px 13px;background:#eef6fc;border-left:4px solid #3c8fbe;border-radius:0 6px 6px 0}h3{font-size:var(--h3);color:var(--cyan);margin:23px 0 10px;font-weight:700}p{margin:12px 0}blockquote{background:#f2f8fd;border-left:4px solid #69a7cf;border-radius:0 7px 7px 0;padding:10px 17px;margin:18px 0;color:#365b77}blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}ul,ol{padding-left:25px}li{margin:6px 0}li::marker{color:#216797}strong{color:#163f60}code{font-family:Consolas,'Courier New',monospace;font-size:.91em;background:#edf4fa;color:#174f7b;border:1px solid #d5e4ef;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#edf4fa;padding:16px;border-radius:7px}.table-wrap{overflow-x:auto;border:1px solid #cbdeed;border-radius:8px;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:10.5pt;line-height:1.55;min-width:560px}thead{background:#164d78;color:#fff}th{background:#164d78;color:#fff;font-weight:650;text-align:left;padding:13px 15px;border-right:1px solid #427398}th:last-child{border-right:0}td{padding:12px 15px;border-top:1px solid #dbe7f0;border-right:1px solid #e2ecf4;vertical-align:top}td:last-child{border-right:0}tbody tr:nth-child(even){background:#f0f6fb}tbody tr:nth-child(odd){background:#fff}tbody tr:hover{background:#e5f1fa}td em{color:#516d84}footer{text-align:center;color:var(--muted);font-size:9pt;padding:8px 0 20px} .card>:last-child{margin-bottom:0}
+@media(max-width:650px){.hero-inner{padding:28px 20px}.brand{font-size:22pt}.layout{padding:18px 12px}.card{padding:22px 18px}.toc nav{grid-template-columns:1fr}.toc{padding:14px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero-inner{padding:18px 22px}.brand{font-size:22pt}.layout{padding:20px 0;max-width:none}.toc{display:none}.card{box-shadow:none;margin-bottom:16px;padding:18px;border-radius:6px;break-inside:auto}h1,h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}thead{display:table-header-group}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt}th,td{padding:8px}footer{padding:0}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner"><div class="eyebrow">Arquitectura · Registro de decisiones</div><div class="brand">Architecture Decision Record</div><p class="subtitle">Plantilla de documentación arquitectónica</p><blockquote>
+<p>Plantilla Oficial - Architecture Decision Record
+| versión 1.0 | Fecha: 16/10/2026 |</p>
+</blockquote>
+</div></header>
+<main class="layout"><details class="toc"><summary>Contenido del documento</summary><nav aria-label="Contenido"><a href="#seccion-1">ADR-NNN: [Título breve de la decisión]</a><a href="#seccion-2">0. Datos de la decisión</a><a href="#seccion-3">1. Contexto y problema</a><a href="#seccion-4">2. Criterios de decisión</a><a href="#seccion-5">3. Alternativas evaluadas</a><a href="#seccion-6">4. Decisión y justificación</a><a href="#seccion-7">5. Consecuencias e impactos</a><a href="#seccion-8">6. Implementación y seguimiento</a><a href="#seccion-9">7. Trazabilidad y referencias</a><a href="#seccion-10">8. Instrucciones</a><a href="#seccion-11">Reglas para mantener este ADR</a></nav></details><section aria-labelledby="titulo-1" class="card" id="seccion-1"><h1 id="titulo-1">ADR-NNN: [Título breve de la decisión]</h1>
+<p><strong>Estado:</strong> <code>*Propuesto*</code></p>
+<blockquote>
+<p>Una decisión arquitectónica por plantilla que abarque contexto, elección, consecuencias y seguimiento.</p>
+</blockquote>
+<h2>Publico objetivo y Cómo entender este documento</h2>
+<ul>
+<li>Este documento fue creado para compartir con equipos técnicos cómo arquitectos, líderes tecnicos, desarrolladores, pruebas, UACTEC, Seguridad y equipos funcionales que lo requieran y tengan entendimiento del contexto de la decisión.</li>
+<li>La versión en HTML se usa para publicación y mejor lectura, es conveniente tener en cuenta que es un formato de sólo lectura para compartir.</li>
+<li>El archivo original oficial sólo será modificado por el Centro de Excelencia de Arquitectura Aplicativa.</li>
+</ul>
+</section><section aria-labelledby="titulo-2" class="card" id="seccion-2"><h1 id="titulo-2">0. Datos de la decisión</h1>
+<div aria-label="Tabla: Campo" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor por completar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estado</td>
+<td>Propuesto</td>
+</tr>
+<tr>
+<td>Fecha de creación</td>
+<td>AAAA-MM-DD</td>
+</tr>
+<tr>
+<td>Última actualización</td>
+<td>AAAA-MM-DD</td>
+</tr>
+<tr>
+<td>Decisores</td>
+<td><em>[Nombres y roles]</em></td>
+</tr>
+<tr>
+<td>Consultados</td>
+<td><em>[Equipos o personas, si aplica]</em></td>
+</tr>
+<tr>
+<td>Informados</td>
+<td><em>[Equipos o personas, si aplica]</em></td>
+</tr>
+<tr>
+<td>Iniciativa / Proyecto / Producto / Capacidad / Dominio</td>
+<td><em>[Nombre (enlace al work item, si aplica)]</em></td>
+</tr>
+<tr>
+<td>Alcance</td>
+<td><em>[Sistema, componentes, equipos o productos afectados]</em></td>
+</tr>
+</tbody>
+</table></div>
+</section><section aria-labelledby="titulo-3" class="card" id="seccion-3"><h1 id="titulo-3">1. Contexto y problema</h1>
+<p><strong>Objetivo:</strong> Explicar la situación que hizo necesaria la decisión, separando hechos de supuestos.</p>
+<blockquote>
+<p>[Describir el problema preciso y por qué requiere una decisión ahora. Incluir factores corporativos, de negocio, técnicos, restricciones regulatorias y operativas que influyen en la decisión y las dependencias y atributos de calidad afectados. Distinguir hechos comprobados de supuestos por validar.]</p>
+</blockquote>
+</section><section aria-labelledby="titulo-4" class="card" id="seccion-4"><h1 id="titulo-4">2. Criterios de decisión</h1>
+<div aria-label="Tabla: Criterio" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Importancia o restricción</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[Ej.: seguridad, costo, resiliencia, plazo]</td>
+<td>[Obligatorio / alto / medio]</td>
+<td>[Dato, NFR, guardrail o supuesto]</td>
+</tr>
+</tbody>
+</table></div>
+</section><section aria-labelledby="titulo-5" class="card" id="seccion-5"><h1 id="titulo-5">3. Alternativas evaluadas</h1>
+<p><em>Detallas las opciones tenidas en cuenta dentro del análisis</em></p>
+<div aria-label="Tabla: Opción" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Ventajas</th>
+<th>Desventajas y riesgos</th>
+<th>Resultado y motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. [Nombre]</td>
+<td>[Beneficios]</td>
+<td>[Costos, compromisos u otros]</td>
+<td>[Seleccionada o descartada; por qué]</td>
+</tr>
+<tr>
+<td>B. [Nombre]</td>
+<td>[Beneficios]</td>
+<td>[Costos, compromisos u otros]</td>
+<td>[Seleccionada o descartada; por qué]</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Si existen documentos, diagramas o información asociada, mencionarlo en esta sección y agregar los vínculos de acceso.</h3>
+</section><section aria-labelledby="titulo-6" class="card" id="seccion-6"><h1 id="titulo-6">4. Decisión y justificación</h1>
+<p><em>Descripción detallada de la alternativa elegida haciendo referencia a otras secciones del ADR o archivos adicionales de ser necesario</em></p>
+<h2>Decisión</h2>
+<p>Se decide:</p>
+<blockquote>
+<p>[Qué se adopta o cambia, en una o dos frases directas.]</p>
+</blockquote>
+<h2>Justificación</h2>
+<blockquote>
+<p>[Explicar por qué satisface mejor los criterios frente a las otras opciones. Indicar condiciones o límites de aplicación. Explicar en 1 frase qué se gana y qué se sacrifica con la opción elegida.]</p>
+</blockquote>
+<h2>Validación requerida</h2>
+<blockquote>
+<p>[Revisión de un área o equipo particular (arquitectura, seguridad, datos, Platform o autoridad competente, si aplica). Indicar responsable y enlace a la evidencia.]
+<strong>Nota:</strong> Un ADR redactado no equivale a una aprobación ya que esto debe ser consensuado con los equipos de trabajo o en su defecto con líderes autorizados cómo Líder del CdE de Arquitectura o VP de Operaciones y Tecnología.</p>
+</blockquote>
+<h3>Si existen documentos, diagramas o información asociada, mencionarlo en esta sección y agregar los vínculos de acceso.</h3>
+</section><section aria-labelledby="titulo-7" class="card" id="seccion-7"><h1 id="titulo-7">5. Consecuencias e impactos</h1>
+<p><em>Explicación de los resultados o riesgos de la decisión tanto positivos como negativos y sus compensaciones.</em></p>
+<div aria-label="Tabla: Dimensión" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Dimensión</th>
+<th>Consecuencia o impacto</th>
+<th>Mitigación / responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beneficios esperados</td>
+<td>[Resultados positivos]</td>
+<td>[Cómo se comprobarán]</td>
+</tr>
+<tr>
+<td>Riesgos y efectos negativos</td>
+<td>[Riesgos y costos aceptados]</td>
+<td>[Acción y dueño]</td>
+</tr>
+<tr>
+<td>Seguridad y privacidad</td>
+<td>[Impacto o “No aplica”, con motivo]</td>
+<td>[Control y dueño]</td>
+</tr>
+<tr>
+<td>Atributos de calidad / NFR</td>
+<td>[Disponibilidad, rendimiento, resiliencia, observabilidad, etc.]</td>
+<td>[Control y dueño]</td>
+</tr>
+<tr>
+<td>Operación, costo e integraciones</td>
+<td>[Cambios en soporte, infraestructura, contratos o costos]</td>
+<td>[Control y dueño]</td>
+</tr>
+<tr>
+<td>Equipos y procesos</td>
+<td>[Cambios de responsabilidad o forma de trabajo, si aplica]</td>
+<td>[Acción y dueño]</td>
+</tr>
+</tbody>
+</table></div>
+</section><section aria-labelledby="titulo-8" class="card" id="seccion-8"><h1 id="titulo-8">6. Implementación y seguimiento</h1>
+<p><em>Detalle de los siguientes pasos en la implementación de la decisión</em></p>
+<h3>Acciones necesarias</h3>
+<ul>
+<li>[Qué debe hacerse, quién lo hará y cuándo.]</li>
+</ul>
+<h3>Criterio de éxito y evidencia</h3>
+<ul>
+<li>[Métrica, prueba, control o resultado observable. Incluir enlace cuando exista.]</li>
+</ul>
+<h3>Condición o fecha de revisión</h3>
+<ul>
+<li>[Evento, fecha, cambio de NFR, incidente o nueva evidencia que obligue a revisar la decisión.]</li>
+</ul>
+<h3>Resultado de la revisión</h3>
+<ul>
+<li>[Pendiente / hallazgos y enlace a la evidencia.]</li>
+</ul>
+</section><section aria-labelledby="titulo-9" class="card" id="seccion-9"><h1 id="titulo-9">7. Trazabilidad y referencias</h1>
+<p><em>Sección para dar seguimiento al cumplimiento del ADR y de archivos, documentos y vínculos anexos que soporte la decisión</em></p>
+<h2>Próximos pasos</h2>
+<h3>Diseño y vistas</h3>
+<ul>
+<li>[Inlcuir las rutas o referencias a los diagramas, sitio de Archi u otros documentos.]</li>
+</ul>
+<h3>Contratos y código</h3>
+<ul>
+<li>[API, evento, repositorio, PR o configuración.]</li>
+</ul>
+<h3>Responsables de implementación</h3>
+<ul>
+<li>[Tribu, Célula, rol, dominio y personas involucradas.]</li>
+</ul>
+<h3>ADR relacionado</h3>
+<ul>
+<li>[ADR que reemplaza, que lo reemplaza o del que depende. "No aplica" si no existe.]</li>
+</ul>
+<h2>Referencias</h2>
+<ul>
+<li>Definición unificada ADR: <code>DEFINICION-ADR.md</code></li>
+<li>Plantilla ADR del Capítulo de Arquitectura:
+<code>Capítulo-Arquitectura.wiki/06-Catalogo-de-Artefactos/05-Plantilla-ADR.md</code></li>
+</ul>
+</section><section aria-labelledby="titulo-10" class="card" id="seccion-10"><h1 id="titulo-10">8. Instrucciones</h1>
+<p><em>Esta sección debe ser eliminar al duplicar para generar un nuevo ADR</em></p>
+<h2>Cómo usar esta plantilla</h2>
+<p>Duplica este archivo como <code>ADR-NNN-Nombre_corto_proyecto-titulo_corto.md</code>, registra una sola decisión y sustituye las indicaciones entre corchetes antes de generar la versión final.
+Al exportarlo a HTML para publicación y mejor lectura, es conveniente tener en cuenta que es un formato de sólo lectura para compartir. No eliminar el archivo original en formato Markdown.
+Consultar las reglas de mantenimiento al final</p>
+</section><section aria-labelledby="titulo-11" class="card" id="seccion-11"><h1 id="titulo-11">Reglas para mantener este ADR</h1>
+<ol>
+<li><p>Estados de la plantilla local:</p>
+<ul>
+<li><code>Propuesto</code></li>
+<li><code>En revisión</code></li>
+<li><code>Aceptado</code></li>
+<li><code>Reemplazado</code></li>
+<li><code>Deprecado</code></li>
+</ul>
+<p><code>Rechazado</code> puede ser un resultado de revisión, pero no es un estado de esta plantilla.</p>
+</li>
+<li><p>Un ADR en estado <code>Propuesto</code> puede iniciar el diseño; debe estar en estado <code>Aceptado</code> antes del primer release productivo del componente que gobierna.</p>
+</li>
+<li><p>Si la decisión cambia:</p>
+<ul>
+<li>Crear un ADR nuevo.</li>
+<li>Enlazar ambos documentos.</li>
+<li>Conservar el ADR anterior como historial.</li>
+</ul>
+</li>
+<li><p>Dar un nombre único, corto, concreto y directo a la decisión; por ejemplo: <code>ADR 005: Use PostgreSQL para la base de datos</code></p>
+</li>
+<li><p>Eliminar o reemplazar las citas o comentarios de la plantilla que inician con <code>&gt; texto</code> y los ejemplos</p>
+</li>
+<li><p>Guardar el ADR en una fuente accesible y versionada, enlazarlo con la iniciativa y el diseño, y registrarlo en el índice transversal cuando afecte a más de un producto o capacidad.</p>
+</li>
+</ol>
+</section></main><footer>Plantilla ADR · Versión 1.0 · Documento de consulta</footer>
+</body>
+</html>

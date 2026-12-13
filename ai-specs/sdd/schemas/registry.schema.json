@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-specs:schema:registry:1.0.0",
+  "title": "AI Specs Registry",
+  "type": "object",
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "publisher",
+    "canonicalRoot",
+    "layers",
+    "canonicalDirectories",
+    "adapters",
+    "security"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./schemas/registry.schema.json"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "publisher": {
+      "type": "object",
+      "required": ["kind", "name", "version", "releaseStatus", "policyReview", "immutableReleaseRequired"],
+      "properties": {
+        "kind": {"type": "string", "enum": ["local-repository", "git-repository"]},
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "releaseStatus": {"type": "string", "enum": ["draft", "published"]},
+        "policyReview": {
+          "type": "object",
+          "required": ["status", "approver", "evidence"],
+          "properties": {
+            "status": {"type": "string", "enum": ["pending", "approved"]},
+            "approver": {"type": "string"},
+            "evidence": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "immutableReleaseRequired": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "canonicalRoot": {"const": "ai-specs"},
+    "layers": {
+      "type": "object",
+      "required": ["corporate", "project"],
+      "properties": {
+        "corporate": {
+          "type": "object",
+          "required": ["version", "policy", "required", "mayBeWeakened"],
+          "properties": {
+            "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+            "policy": {"type": "string"},
+            "required": {"type": "boolean"},
+            "mayBeWeakened": {"const": false}
+          },
+          "additionalProperties": false
+        },
+        "project": {
+          "type": "object",
+          "required": ["version", "precedence", "directories"],
+          "properties": {
+            "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+            "precedence": {"const": "corporate-then-project-additive"},
+            "directories": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "canonicalDirectories": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "adapters": {
+      "type": "object",
+      "required": ["generatedHeader", "targets"],
+      "properties": {
+        "generatedHeader": {"type": "string", "minLength": 1},
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tool", "kind", "source", "target", "mode", "documentation"],
+            "properties": {
+              "tool": {"type": "string"},
+              "kind": {"type": "string"},
+              "source": {"type": "string"},
+              "target": {"type": "string"},
+              "mode": {"type": "string", "enum": ["generated", "direct-reference"]},
+              "documentation": {"type": "string", "format": "uri"}
+            },
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "security": {
+      "type": "object",
+      "required": ["secretScanRequired", "externalPolicyReviewRequired", "secretsAllowed", "networkFetchDuringValidation", "approvedMigrationsOnly", "migrationPreservesSource"],
+      "properties": {
+        "secretScanRequired": {"const": true},
+        "externalPolicyReviewRequired": {"const": true},
+        "secretsAllowed": {"const": false},
+        "networkFetchDuringValidation": {"const": false},
+        "approvedMigrationsOnly": {"const": true},
+        "migrationPreservesSource": {"const": true}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

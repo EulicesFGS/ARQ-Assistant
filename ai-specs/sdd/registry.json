@@ -1,0 +1,130 @@
+{
+  "$schema": "./schemas/registry.schema.json",
+  "schemaVersion": "1.0.0",
+  "publisher": {
+    "kind": "git-repository",
+    "name": "EulicesFGS/ARQ-Assistant",
+    "version": "1.0.0",
+    "releaseStatus": "draft",
+    "policyReview": {
+      "status": "pending",
+      "approver": "",
+      "evidence": ""
+    },
+    "immutableReleaseRequired": true
+  },
+  "canonicalRoot": "ai-specs",
+  "layers": {
+    "corporate": {
+      "version": "1.0.0",
+      "policy": "sdd/governance/corporate-policy.md",
+      "required": true,
+      "mayBeWeakened": false
+    },
+    "project": {
+      "version": "1.0.0",
+      "precedence": "corporate-then-project-additive",
+      "directories": [
+        "sdd/project",
+        ".agents",
+        ".commands",
+        ".skills",
+        ".changes",
+        "specs"
+      ]
+    }
+  },
+  "canonicalDirectories": [
+    "specs",
+    ".agents",
+    ".commands",
+    ".skills",
+    ".changes",
+    "sdd"
+  ],
+  "adapters": {
+    "generatedHeader": "AI-SPECS-GENERATED",
+    "targets": [
+      {
+        "tool": "github-copilot",
+        "kind": "agent-skills",
+        "source": "ai-specs/.skills/sdd-*",
+        "target": ".agents/skills",
+        "mode": "generated",
+        "documentation": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills"
+      },
+      {
+        "tool": "claude-code",
+        "kind": "agent-skills",
+        "source": "ai-specs/.skills/sdd-*",
+        "target": ".claude/skills",
+        "mode": "generated",
+        "documentation": "https://code.claude.com/docs/en/skills"
+      },
+      {
+        "tool": "cursor",
+        "kind": "agent-skills",
+        "source": "ai-specs/.skills/sdd-*",
+        "target": ".agents/skills",
+        "mode": "generated",
+        "documentation": "https://cursor.com/docs/skills"
+      },
+      {
+        "tool": "github-copilot",
+        "kind": "custom-agents",
+        "source": "ai-specs/.agents/sdd-*.md",
+        "target": ".github/agents",
+        "mode": "generated",
+        "documentation": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+      },
+      {
+        "tool": "claude-code",
+        "kind": "subagents",
+        "source": "ai-specs/.agents/sdd-*.md",
+        "target": ".claude/agents",
+        "mode": "generated",
+        "documentation": "https://code.claude.com/docs/en/sub-agents"
+      },
+      {
+        "tool": "github-copilot",
+        "kind": "prompt-files",
+        "source": "ai-specs/.commands/sdd-*.md",
+        "target": ".github/prompts",
+        "mode": "generated",
+        "documentation": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+      },
+      {
+        "tool": "cursor",
+        "kind": "project-instructions",
+        "source": "AGENTS.md",
+        "target": "ai-specs",
+        "mode": "direct-reference",
+        "documentation": "https://cursor.com/docs/rules"
+      },
+      {
+        "tool": "github-copilot",
+        "kind": "project-instructions",
+        "source": "AGENTS.md",
+        "target": "ai-specs",
+        "mode": "direct-reference",
+        "documentation": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+      },
+      {
+        "tool": "claude-code",
+        "kind": "project-instructions",
+        "source": "CLAUDE.md",
+        "target": "ai-specs",
+        "mode": "direct-reference",
+        "documentation": "https://code.claude.com/docs/en/memory"
+      }
+    ]
+  },
+  "security": {
+    "secretScanRequired": true,
+    "externalPolicyReviewRequired": true,
+    "secretsAllowed": false,
+    "networkFetchDuringValidation": false,
+    "approvedMigrationsOnly": true,
+    "migrationPreservesSource": true
+  }
+}

@@ -1,72 +1,76 @@
-# MCP Architecture Assistant Specification
+# Especificación del Asistente de Arquitectura MCP
 
-## Purpose
+## Propósito
 
-Expose the canonical AI specifications, agent profiles, reusable commands, and change plans in `ai-specs` through an MCP server. The connected model performs reasoning and drafting; the server provides bounded tools and resources and does not autonomously make decisions or change infrastructure.
+Exponer mediante un servidor MCP las especificaciones canónicas de IA, los perfiles de agentes, los comandos reutilizables y los planes de cambio de `ai-specs`. El modelo conectado se encarga del razonamiento y la redacción; el servidor proporciona herramientas y recursos acotados, y no toma decisiones ni modifica infraestructura de forma autónoma.
 
-## Runtime and access boundaries
+## Entorno de ejecución y límites de acceso
 
-- Python 3.11 or later with FastMCP from the MCP Python SDK 1.x line.
-- SSE transport on port 8000, configurable through `MCP_PORT`.
-- `MCP_WORKSPACE_ROOT` defines the workspace root.
-- The server listens inside the container; publish the host port on loopback by default.
-- Resolve paths before reading or writing and reject access outside the workspace.
-- Keep canonical specification reads allowlisted. Change-plan writes are restricted to `ai-specs/changes`.
-- Bound read and write sizes. Do not overwrite existing plans unless explicitly requested.
+- Python 3.11 o posterior con FastMCP de la línea 1.x del MCP Python SDK.
+- Transporte SSE en el puerto 8000, configurable mediante `MCP_PORT`.
+- `MCP_WORKSPACE_ROOT` define la raíz del espacio de trabajo.
+- El servidor escucha dentro del contenedor; por defecto, publica el puerto del host únicamente en loopback.
+- Resuelve las rutas antes de leer o escribir y rechaza el acceso fuera del espacio de trabajo.
+- Mantén una lista permitida para la lectura de especificaciones canónicas, incluido el estándar de documentación de arquitectura en `ai-specs/.commands`. Las escrituras de planes de cambio se limitan a `ai-specs/changes`.
+- Limita el tamaño de las lecturas y escrituras. No sobrescribas planes existentes salvo que se solicite explícitamente.
 
-## Tools
+## Herramientas
 
 | Tool | Purpose |
 | --- | --- |
-| `list_ai_specs` | List canonical specifications, agent profiles, commands, and change plans. |
-| `read_specification` | Read one allowlisted document from `ai-specs/specs`. |
-| `read_agent_definition` | Read one profile from `ai-specs/.agents`. |
-| `read_reusable_command` | Read one command from `ai-specs/.commands`. |
-| `read_skill_definition` | Read the main `SKILL.md` file from `ai-specs/.skills`. |
-| `search_context` | Search canonical specification sections and return source snippets. |
-| `save_change_plan` | Save a reviewable Markdown plan only in `ai-specs/.changes`. |
-| `validate_ai_specs` | Check required canonical files and local Markdown links. |
-| `read_local_requirements` | Read a text file within the workspace. |
-| `save_markdown_file` | Save Markdown within the workspace without accidental overwrite. |
-| `validate_mermaid_structure` | Perform lightweight structural checks on Mermaid blocks. |
-| `resolve_project` | Resolve a project directory or detect one unambiguous project. |
-| `list_project_context` | List evidence files inside the selected project's `contexto/` directory. |
-| `read_docx_text` | Extract paragraphs and tables from a DOCX file. |
-| `read_pptx_text` | Extract slide and table text from a PPTX file. |
-| `read_project_image` | Return an image from the selected workspace for visual inspection. |
-| `save_architecture_document` | Generate and verify a DOCX architecture document from the institutional template. |
+| `list_ai_specs` | Enumera las especificaciones canónicas, los perfiles de agentes, los comandos y los planes de cambio. |
+| `read_specification` | Lee una especificación canónica incluida en la lista permitida. |
+| `read_agent_definition` | Lee un perfil de `ai-specs/.agents`. |
+| `read_reusable_command` | Lee un comando de `ai-specs/.commands`. |
+| `read_skill_definition` | Lee el archivo `SKILL.md` principal de `ai-specs/.skills`. |
+| `search_context` | Busca secciones de especificaciones canónicas y devuelve fragmentos de sus fuentes. |
+| `save_change_plan` | Guarda un plan Markdown revisable únicamente en `ai-specs/.changes`. |
+| `validate_ai_specs` | Comprueba los archivos canónicos obligatorios y los enlaces Markdown locales. |
+| `read_local_requirements` | Lee un archivo de texto dentro del espacio de trabajo. |
+| `save_markdown_file` | Guarda Markdown dentro del espacio de trabajo sin sobrescribir archivos accidentalmente. |
+| `validate_mermaid_structure` | Realiza comprobaciones estructurales básicas en bloques Mermaid. |
+| `resolve_project` | Resuelve un directorio de proyecto o detecta un único proyecto sin ambigüedad. |
+| `list_project_context` | Enumera los archivos de evidencia dentro del directorio `contexto/` del proyecto seleccionado. |
+| `read_docx_text` | Extrae párrafos y tablas de un archivo DOCX. |
+| `read_pptx_text` | Extrae texto de diapositivas y tablas de un archivo PPTX. |
+| `read_project_image` | Devuelve una imagen del espacio de trabajo seleccionado para su inspección visual. |
+| `modernize_architecture_diagram` | Convierte un diagrama compatible del espacio de trabajo en un nuevo archivo draw.io y, de forma opcional, genera informes de revisión. |
+| `save_architecture_document` | Genera y verifica un documento DOCX de arquitectura a partir de la plantilla institucional. |
 
-Spanish compatibility aliases are available for the local read, Markdown save, and Mermaid validation tools.
+Hay alias de compatibilidad en español para las herramientas de lectura local, guardado Markdown y validación Mermaid.
 
-## Resources and prompts
+## Recursos y prompts
 
-- `ai-specs://catalog` provides a read-only catalog snapshot.
-- `ai-specs://specs/{name}` provides one allowlisted specification.
-- `plan_change` guides requirement analysis and saving a reviewable draft plan.
-- `review_ai_specs` guides a read-only documentation review.
+- `ai-specs://catalog` proporciona una instantánea del catálogo en modo de solo lectura.
+- `ai-specs://specs/{name}` proporciona una especificación incluida en la lista permitida.
+- `plan_change` guía el análisis de requisitos y el guardado de un borrador de plan revisable.
+- `review_ai_specs` guía una revisión documental de solo lectura.
 
-## Workflow
+## Flujo de trabajo
 
-1. List canonical sources and locate the user-provided requirement.
-2. Search relevant context and read the authoritative files from `ai-specs`.
-3. Draft the requested analysis, distinguishing evidence from inference.
-4. Save a plan only under `ai-specs/.changes` and retain human review before implementation.
-5. Run static validation and report its limitations.
+1. Enumera las fuentes canónicas y localiza el requisito proporcionado por el usuario.
+2. Busca el contexto pertinente y lee los archivos autoritativos de `ai-specs`.
+3. Redacta el análisis solicitado, distinguiendo la evidencia de las inferencias.
+4. Guarda los planes únicamente en `ai-specs/.changes` y conserva la revisión humana antes de implementar.
+5. Ejecuta la validación estática e informa sus limitaciones.
 
-For architecture-document generation, resolve the selected project, list only its
-`contexto/` files, extract text from supported DOCX/PPTX sources, and save the completed
-document using a mechanism that preserves the official template and complies with the
-[iteration and document-control rules](architecture-solution-document-specification.md#iteraciones-y-controles-del-documento).
-If no project is specified, resolve it only when there is exactly one non-placeholder
-project directory.
+Para generar un documento de arquitectura, resuelve el proyecto seleccionado,
+enumera únicamente sus archivos `contexto/`, extrae texto de fuentes DOCX/PPTX
+compatibles y guarda el documento final con un mecanismo que preserve la plantilla
+oficial y cumpla las [reglas de iteración y control documental](../.commands/standard-doc-ARQ.md#8-iteraciones-y-controles-del-documento).
+Si no se especifica un proyecto, resuélvelo solo cuando haya exactamente un
+directorio de proyecto que no sea un marcador de posición.
 
-## Validation limitations
+## Limitaciones de validación
 
-- Context search is lexical and local; it does not use embeddings.
-- Mermaid checks are structural and do not render diagrams.
-- Static documentation validation checks paths, not business meaning or architectural correctness.
-- `save_architecture_document` currently replaces the template body and does not
-  preserve its document-control tables or archive the previous output under
-  `outputs/proyectos/<proyecto>/versiones/`. Do not use it for the compliant
-  document-generation workflow until those limitations are addressed.
-- The server does not call an LLM or perform autonomous code changes.
+- La búsqueda de contexto es léxica y local; no utiliza embeddings.
+- Las comprobaciones de Mermaid son estructurales y no renderizan diagramas.
+- La validación estática de documentación comprueba rutas, no el significado del negocio ni la corrección arquitectónica.
+- Actualmente, `save_architecture_document` reemplaza el cuerpo de la plantilla y no
+  conserva sus tablas de control documental ni archiva la salida anterior en
+  `outputs/proyectos/<proyecto>/versiones/`. No la uses para el flujo conforme de
+  generación documental hasta resolver esas limitaciones.
+- El servidor no llama a un LLM ni realiza cambios de código autónomos.
+- La reconstrucción de diagramas desde imágenes es heurística y requiere revisión
+  humana. El contenedor no incluye Tesseract; el modo solo geométrico deja
+  explícitamente pendientes las etiquetas que requieren OCR.

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-specs:schema:agent:1.0.0",
+  "title": "Canonical Agent Profile",
+  "type": "object",
+  "required": ["name", "description", "role", "inputs", "outputs", "controls", "acceptance"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^sdd-[a-z0-9-]+$"},
+    "description": {"type": "string", "minLength": 10},
+    "role": {"type": "string", "minLength": 1},
+    "inputs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "outputs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "controls": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "acceptance": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "tools": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-specs:schema:workflow:1.0.0",
+  "title": "SDD Lifecycle Workflow",
+  "type": "object",
+  "required": ["workflowId", "version", "initialState", "terminalStates", "stages", "transitions"],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/workflow.schema.json"
+    },
+    "workflowId": {"const": "sdd-lifecycle"},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "initialState": {"const": "Constitution"},
+    "terminalStates": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "stages": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["id", "owner", "inputs", "outputs", "controls", "acceptance"],
+        "properties": {
+          "id": {"type": "string", "enum": ["Constitution", "Specify", "Clarify", "Plan", "Tasks", "Implement", "Validate"]},
+          "owner": {"type": "string"},
+          "inputs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "outputs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "controls": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "acceptance": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "gate"],
+        "properties": {
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "gate": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

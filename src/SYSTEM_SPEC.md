@@ -1,3 +1,3 @@
-# Canonical MCP system specification
+# Especificación canónica del sistema MCP
 
-The authoritative specification is maintained at [ai-specs/specs/mcp-architecture-assistant.md](../ai-specs/specs/mcp-architecture-assistant.md). This file remains only as a compatibility pointer; edit the canonical specification instead.
+La especificación autoritativa se mantiene en [ai-specs/specs/mcp-architecture-assistant.md](../ai-specs/specs/mcp-architecture-assistant.md). Este archivo se conserva únicamente como referencia de compatibilidad; modifica la especificación canónica.

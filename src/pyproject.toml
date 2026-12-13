@@ -13,6 +13,13 @@ dependencies = [
     "python-pptx>=1.0.0,<2.0.0",
 ]
 
+[project.optional-dependencies]
+image = ["opencv-python-headless>=4.8,<5", "numpy>=1.24,<3"]
+
+[project.scripts]
+architecture-diagram-modernizer = "architecture_diagram_modernizer.cli:main"
+architecture-diagram-compare = "architecture_diagram_modernizer.compare_cli:main"
+
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["mcp_architect*"]
+include = ["mcp_architect*", "architecture_diagram_modernizer*"]
