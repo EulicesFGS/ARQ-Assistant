@@ -2,7 +2,7 @@
 name: sdd-clarify
 description: Resuelve ambigüedades relevantes de una especificación SDD mediante preguntas dirigidas a sus responsables y decisiones registradas.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-clarify/SKILL.md version=1.0.0 sha256=e7065b0a801e867d996e8601386d5a4c6ca45c854f200a930420a9c700da1b35 -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-clarify/SKILL.md version=1.0.0 sha256=e54ab73ab99099e6383eadc6cc22ff97291dae94b2fc10d1b785b8bd3f892037 -->
 
 # Skill SDD Clarify
 

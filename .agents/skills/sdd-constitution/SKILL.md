@@ -2,7 +2,7 @@
 name: sdd-constitution
 description: Establece o actualiza la constitución del proyecto heredando la gobernanza corporativa fijada y registrando los principios aprobados del proyecto.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-constitution/SKILL.md version=1.0.0 sha256=5ffd3352c015fa5c5b678912e1b89a182bd848e5139dc335b03ef0b93cff3125 -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-constitution/SKILL.md version=1.0.0 sha256=891982dac7708dbf64d554022b7c20e1d7a7032426eca19f0dedefd1839f718f -->
 
 # Skill SDD Constitution
 

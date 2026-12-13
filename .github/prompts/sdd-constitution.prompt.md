@@ -1,6 +1,6 @@
 ---
 description: Ejecuta el comando SDD canónico; las instrucciones autoritativas se mantienen en ai-specs.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.commands/sdd-constitution.md version=1.0.0 sha256=8b4cec59b13dfa4b10a0226eef37b199e0416e003ec32d171cefa9b8914e24ad -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.commands/sdd-constitution.md version=1.0.0 sha256=ff9f01c0d745b958bda846ab72f1b2e35f1a510637b131e9667fe30292a2904d -->
 
 Lee y sigue `ai-specs/.commands/sdd-constitution.md` y la skill que este indica. No dupliques ni anules las instrucciones canónicas.

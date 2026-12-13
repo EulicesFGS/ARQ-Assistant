@@ -2,7 +2,7 @@
 name: sdd-implementer
 description: Implementa únicamente tareas SDD aprobadas, preserva el estado del repositorio e informa evidencia verificable.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-implementer.md version=1.0.0 sha256=2f026128e45111ebfa5044edeebd71988237c3c6c99ff7745f8639ef1e00d5b8 -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-implementer.md version=1.0.0 sha256=4c625a2b9a440260b0ef7c70a2dd6a1e80daa1fcb299d0ab01abcf087c90359a -->
 
 # Agente de Implementación SDD
 

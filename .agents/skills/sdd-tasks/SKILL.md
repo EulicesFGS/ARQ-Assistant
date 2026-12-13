@@ -2,7 +2,7 @@
 name: sdd-tasks
 description: Descompone un plan SDD aprobado en tareas acotadas de implementación y pruebas, ordenadas por dependencias y vinculadas a requisitos.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-tasks/SKILL.md version=1.0.0 sha256=2be4cfa7a6a596912462b558b2a601cbe25ca447003903a94f099a259231b64b -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-tasks/SKILL.md version=1.0.0 sha256=743b138827779998b83bf16d2ecb25eb620d05bf67d050948be59355fdf92a6f -->
 
 # Skill SDD Tasks
 

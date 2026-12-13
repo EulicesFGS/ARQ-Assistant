@@ -2,7 +2,7 @@
 name: sdd-specify
 description: Convierte la evidencia del negocio en requisitos acotados, medibles y trazables, y en una especificación de funcionalidad revisable.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-specify/SKILL.md version=1.0.0 sha256=3fb8906a218e2b661feb46e8f4a4d8110b75fa6796fb38c4d0404cbcbef41805 -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-specify/SKILL.md version=1.0.0 sha256=c461c6cb6a6db4f828bd6435a37051bfea5b9f8afd593a0968e9b5c1cf4c3915 -->
 
 # Skill SDD Specify
 

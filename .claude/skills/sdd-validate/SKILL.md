@@ -2,7 +2,7 @@
 name: sdd-validate
 description: Evalúa de forma independiente la integridad de los artefactos SDD, los controles de políticas, los adaptadores, la trazabilidad, las pruebas y la preparación para la publicación.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-validate/SKILL.md version=1.0.0 sha256=82cf6c0a264b0b1fc688ef11b5f5bdca9c23a07418fef1a9bd31f9e259164fae -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-validate/SKILL.md version=1.0.0 sha256=467f6351a737b8ff356b0193a23934f697e7544cf7db79a6c7023eaa9420b17c -->
 
 # Skill SDD Validate
 

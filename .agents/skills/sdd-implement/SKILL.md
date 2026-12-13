@@ -2,7 +2,7 @@
 name: sdd-implement
 description: Ejecuta tareas SDD aprobadas con cambios mínimos, pruebas focalizadas, preservación del estado del repositorio y evidencia trazable.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-implement/SKILL.md version=1.0.0 sha256=52c2aae2f21515b9cd70095443ec0c55643d0ff5d03b8edee9c4838b6ee7d54a -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-implement/SKILL.md version=1.0.0 sha256=aad7494c773c67d2aad2860d3ad7167f2b284ae27e7e1174f92105cf1bfe9122 -->
 
 # Skill SDD Implement
 

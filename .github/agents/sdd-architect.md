@@ -2,7 +2,7 @@
 name: sdd-architect
 description: Diseña arquitecturas de solución basadas en evidencia, a partir de requisitos SDD aprobados, restricciones y contexto del repositorio.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-architect.md version=1.0.0 sha256=e86d832ac1bff4940910f39876a5be65b6bb1ab8c071902ff3fa3ea25f1a6805 -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-architect.md version=1.0.0 sha256=deec055b813d456a25e668baa01900f946864c4bf5dceb658cbcbd0001aa25e1 -->
 
 # Agente de Arquitectura SDD
 

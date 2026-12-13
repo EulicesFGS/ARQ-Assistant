@@ -335,10 +335,6 @@ def _expand_source(root: Path, pattern: str) -> list[Path]:
     )
 
 
-def _file_digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
 def _generated_content(
     source: Path,
     source_relative: str,
@@ -346,7 +342,7 @@ def _generated_content(
     source_version: str,
 ) -> str:
     raw = source.read_text(encoding="utf-8")
-    digest = _file_digest(source)
+    digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
     generated_header = (
         f"<!-- AI-SPECS-GENERATED source={source_relative} "
         f"version={source_version} sha256={digest} -->\n\n"

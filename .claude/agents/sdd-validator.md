@@ -2,7 +2,7 @@
 name: sdd-validator
 description: Valida de forma independiente los artefactos SDD, los controles de políticas, la trazabilidad, la evidencia de implementación y la preparación para la publicación.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-validator.md version=1.0.0 sha256=d04c2859feecd2bbedfc3426f17c87faca545273695d53afa4733c8b374e8aa7 -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-validator.md version=1.0.0 sha256=fd724997496e8fbcdab367fc2790d866fa6bb600dc30ab88b8a688e101733204 -->
 
 # Agente de Validación SDD
 

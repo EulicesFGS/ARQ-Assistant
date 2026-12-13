@@ -61,8 +61,9 @@ inventa ni las satisface.
 Los cambios a definiciones canónicas se revisan como código. Una release es
 inmutable; el consumidor actualiza su versión explícitamente y conserva la
 precedencia indicada aquí. Los artefactos generados registran la ruta de fuente,
-versión y SHA-256 para hacer auditable su procedencia. La distribución informa
-además el SHA completo del commit consumido.
+versión y SHA-256 del texto UTF-8 con finales de línea normalizados a LF para
+hacer auditable su procedencia entre plataformas. La distribución informa además
+el SHA completo del commit consumido.
 
 ## 3. Precedencia y herencia
 

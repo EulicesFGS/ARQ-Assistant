@@ -2,7 +2,7 @@
 name: sdd-planner
 description: Convierte una especificación y una propuesta de arquitectura aprobadas en un plan de tareas acotado y ordenado por dependencias.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-planner.md version=1.0.0 sha256=2b40cdc946d9f3fdc2fc8e1c02720d09b7de46ee3f576e5e3b81dd829c62cae3 -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-planner.md version=1.0.0 sha256=bf01bd3292adf8befaf79ff8d5c6c92233f5612e263f616da59283aff7ac51ad -->
 
 # Agente de Planificación SDD
 

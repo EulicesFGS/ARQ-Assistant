@@ -54,6 +54,26 @@ class SddToolingTests(unittest.TestCase):
             self.assertEqual([], sync_adapters(root, write=True))
             self.assertEqual([], check_adapters(root))
 
+    def test_adapter_digest_is_independent_of_source_line_endings(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            self._copy_adapter_sources(root)
+            source = root / "ai-specs/.skills/sdd-test/SKILL.md"
+            original = source.read_bytes().replace(b"\r\n", b"\n")
+            source.write_bytes(original.replace(b"\n", b"\r\n"))
+            self.assertEqual([], sync_adapters(root, write=True))
+            generated_file = root / ".agents/skills/sdd-test/SKILL.md"
+            generated = generated_file.read_bytes()
+            self.assertIn(hashlib.sha256(original).hexdigest().encode("ascii"), generated)
+
+            source.write_bytes(original)
+            self.assertEqual([], check_adapters(root))
+            self.assertEqual([], sync_adapters(root, write=True))
+            self.assertEqual(generated, generated_file.read_bytes())
+
+            source.write_bytes(original.replace(b"Test skill", b"Changed skill"))
+            self.assertTrue(any("drift" in item.lower() for item in check_adapters(root)))
+
     def test_distribution_installs_exact_commit_and_preserves_draft_governance(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             base = Path(temporary_directory)

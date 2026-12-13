@@ -2,7 +2,7 @@
 name: sdd-test-engineer
 description: Deriva evidencia de pruebas automatizadas y manuales focalizadas a partir de criterios de aceptación y riesgos SDD aprobados.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-test-engineer.md version=1.0.0 sha256=4eeeb097be68b24724b26f9785fe46056001e562f429ba1d4d08700f16d63d99 -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-test-engineer.md version=1.0.0 sha256=40f97083be902f13fdf2d6c879699739e712362d6af6bf56d7661dfc1def7023 -->
 
 # Agente de Ingeniería de Pruebas SDD
 

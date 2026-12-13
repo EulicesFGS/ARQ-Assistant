@@ -2,7 +2,7 @@
 name: sdd-requirements
 description: Recopila y refina requisitos de producto comprobables y aclaraciones, con fuente y responsable explícitos.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-requirements.md version=1.0.0 sha256=abe418414971a1f011a112589b3c3109683e79dd448ab1edf5b8d0aa008d9f11 -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.agents/sdd-requirements.md version=1.0.0 sha256=78620f4864a573870a3be9b9ec890deb94d533dfe112ffba6c5a58175271a9b9 -->
 
 # Agente de Requisitos SDD
 

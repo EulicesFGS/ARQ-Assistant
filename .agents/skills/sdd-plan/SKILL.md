@@ -2,7 +2,7 @@
 name: sdd-plan
 description: Diseña y revisa un plan de implementación basado en evidencia después de aprobar los requisitos y las aclaraciones.
 ---
-<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-plan/SKILL.md version=1.0.0 sha256=63e8814e1651c01cc7f215c8ed2271493f34f5c5de5902d9fe7d31e006b5cf41 -->
+<!-- AI-SPECS-GENERATED source=ai-specs/.skills/sdd-plan/SKILL.md version=1.0.0 sha256=6ac54ff70bb620c939c5670066f5a4f695f283bca1ab814b6d1547b71bad9ccf -->
 
 # Skill SDD Plan
 
